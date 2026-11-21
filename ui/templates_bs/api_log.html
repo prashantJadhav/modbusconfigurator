@@ -17,7 +17,7 @@
   <span><b>{{ total }}</b> record(s)</span>{{ badge('success', n_ok ~ ' accepted') }}{{ badge('danger', n_fail ~ ' failed / not sent') }}
   <span class="text-body-secondary">{% if window[0] or window[1] %}{{ window[0]|dt if window[0] else 'beginning' }} &rarr; {{ window[1]|dt if window[1] else 'now' }}{% else %}all time{% endif %} (server local time)</span></div>
 <div class="card shadow-sm"><div class="table-responsive"><table class="table table-sm table-hover align-middle mb-0">
-<thead><tr><th>Timestamp</th><th>API response code</th><th>API response message</th><th>Sent payload</th><th>ms</th><th></th></tr></thead><tbody>
+<thead class="table-dark"><tr><th>Timestamp</th><th>API response code</th><th>API response message</th><th>Sent payload</th><th>ms</th><th></th></tr></thead><tbody>
 {% for r in rows %}<tr class="{{ '' if r.success else 'failrow' }}"><td class="text-nowrap">{{ r.logged_at|dt }}</td><td>{% if r.http_status %}{{ badge('success' if r.success else 'danger', r.http_status) }}{% else %}{{ badge('secondary','-') }}{% endif %}</td>
 <td>{{ r.response_message }}</td><td class="clip mono">{{ (r.request_body or '')[:110] }}</td><td>{{ r.duration_ms if r.duration_ms is not none else '' }}</td><td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('api_log_detail', lid=r.id, back=qs) }}">View</a></td></tr>
 {% else %}<tr><td colspan="6" class="text-body-secondary text-center py-4">No log entries in this period.</td></tr>{% endfor %}</tbody></table></div></div>
