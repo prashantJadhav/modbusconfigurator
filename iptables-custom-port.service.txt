@@ -1,0 +1,12 @@
+[Unit]
+Description=Insert custom iptables-legacy rule for port 8088
+After=network.target netfilter-persistent.service
+Wants=netfilter-persistent.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/iptables-legacy -I SECURITY_LOCAL_ACCESS 3 -p tcp -s 192.168.3.0/24 --dport 8088 -j ACCEPT
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

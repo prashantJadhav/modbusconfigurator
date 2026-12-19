@@ -43,7 +43,7 @@ log = logging.getLogger("gateway")
 CONFIG_SYNC_S = float(os.getenv("GW_CONFIG_SYNC_S", "10"))
 WRITE_FUNCTION_CODES = (5, 6, 15, 16)          # configurable per the guide, but this service only polls
 
-env_file="/etc/edge-gateway/gateway.env"
+env_file="./.env"
 
 if os.path.exists(env_file):
         load_dotenv(env_file)
